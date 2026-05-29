@@ -24,7 +24,7 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-KNOWLEDGE_DIR = "Task2/knowledge_base"
+KNOWLEDGE_DIR = "../Task2/knowledge_base"
 INDEX_FILE = "faiss.index"
 META_FILE = "chunks_meta.pkl"
 MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
