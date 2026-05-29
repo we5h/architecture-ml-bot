@@ -7,11 +7,11 @@ build_index.py
 Шаги:
 1. Читает все .md документы из knowledge_base/.
 2. Режет каждый документ на чанки (RecursiveCharacterTextSplitter).
-3. Генерирует эмбеддинги каждого чанка моделью all-MiniLM-L6-v2.
+3. Генерирует эмбеддинги каждого чанка моделью paraphrase-multilingual-MiniLM-L12-v2.
 4. Сохраняет FAISS-индекс (faiss.index) и метаданные (chunks_meta.pkl).
 
-Модель эмбеддингов: sentence-transformers/all-MiniLM-L6-v2
-  - репозиторий: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
+Модель эмбеддингов: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  - репозиторий: https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
   - размер эмбеддинга: 384
 """
 
@@ -24,10 +24,10 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-KNOWLEDGE_DIR = "../Task2/knowledge_base"
+KNOWLEDGE_DIR = "Task2/knowledge_base"
 INDEX_FILE = "faiss.index"
 META_FILE = "chunks_meta.pkl"
-MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
 # Параметры чанкинга: ~60-80 слов на чанк с перекрытием для сохранения контекста
 CHUNK_SIZE = 400          # символов
